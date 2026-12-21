@@ -92,7 +92,7 @@
       <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-blue-100/90">
         <a href="#home" data-nav="home" onclick="switchView('home'); return false;" class="text-white font-semibold hover:text-white transition">Home</a>
         <a href="#about-page" data-nav="about" onclick="switchView('about'); return false;" class="hover:text-white transition">About Us</a>
-        <a href="#services" onclick="switchView('home', 'services'); return false;" class="hover:text-white transition">Services</a>
+        <a href="#services-page" data-nav="services" onclick="switchView('services'); return false;" class="hover:text-white transition">Services</a>
         <a href="#process" onclick="switchView('home', 'process'); return false;" class="hover:text-white transition">Our Process</a>
         <a href="#testimonials" onclick="switchView('home', 'testimonials'); return false;" class="hover:text-white transition">Testimonials</a>
         <a href="#faq" onclick="switchView('home', 'faq'); return false;" class="hover:text-white transition">FAQ</a>
@@ -113,7 +113,7 @@
     <div id="mobileMenu" class="hidden lg:hidden bg-navyDark border-t border-white/10 px-4 py-3 space-y-1 text-sm text-blue-100">
       <a href="#home" onclick="switchView('home'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Home</a>
       <a href="#about-page" onclick="switchView('about'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">About Us</a>
-      <a href="#services" onclick="switchView('home', 'services'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Services</a>
+      <a href="#services-page" onclick="switchView('services'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Services</a>
       <a href="#process" onclick="switchView('home', 'process'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Our Process</a>
       <a href="#testimonials" onclick="switchView('home', 'testimonials'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Testimonials</a>
       <a href="#faq" onclick="switchView('home', 'faq'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">FAQ</a>
@@ -1070,7 +1070,7 @@
               <span>Talk With Our Team</span>
               <span class="w-7 h-7 rounded-full bg-solarBlue text-white flex items-center justify-center">→</span>
             </a>
-            <a href="#services" onclick="switchView('home', 'services'); return false;" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition">
+            <a href="#services-page" onclick="switchView('services'); return false;" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition">
               <span>Explore Our Services</span>
             </a>
           </div>
@@ -1085,6 +1085,84 @@
         </div>
       </div>
     </section>
+  </main>
+
+  <!-- ==================== SERVICES OVERVIEW VIEW ==================== -->
+  <main id="view-services" class="hidden">
+    <!-- S1. Services Hero (Deep Navy) -->
+    <section class="bg-navy py-20 lg:py-24 px-5 sm:px-8 text-white">
+      <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-12 items-center reveal">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+            <span class="text-spark">⚡</span>
+            <span>Our Solar Services</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.08]">
+            Practical Solar<br />Solutions for the Way<br />You Live and Work.
+          </h1>
+          <p class="text-sm sm:text-base text-blue-100/85 max-w-xl leading-relaxed">
+            From rooftop solar to battery storage and ongoing system care, LUMEVOLT helps you plan an energy solution around your property's real needs.
+          </p>
+        </div>
+        <div class="lg:col-span-6 relative">
+          <img
+            src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80"
+            onerror="this.src='https://placehold.co/900x600/1e3a8a/ffffff?text=Commercial+Solar+Array'"
+            alt="Aerial view of solar facility"
+            class="w-full h-[360px] sm:h-[420px] object-cover rounded-3xl shadow-2xl border border-white/15"
+          />
+          <div class="absolute bottom-5 left-5 bg-white/95 backdrop-blur-md text-navy rounded-full px-4 py-2 shadow-lg inline-flex items-center gap-2 text-xs font-bold">
+            <span class="w-5 h-5 rounded-full bg-spark text-navy flex items-center justify-center text-[10px]">⚡</span>
+            <span>Serving Local Homes &amp; Businesses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2. Stacked Horizontal Service Cards -->
+    <section class="py-20 bg-white px-5 sm:px-8">
+      <div id="servicesOverviewList" class="max-w-[1440px] mx-auto space-y-8"></div>
+    </section>
+
+    <!-- S3. Not Sure Which Service CTA -->
+    <section class="pb-20 bg-white px-5 sm:px-8">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-navy via-[#0E3F8A] to-solarBlue rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-spark"></span>
+            <span>Our Recommendation</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Not Sure Which Solar<br />Service You Need?
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100 max-w-xl leading-relaxed">
+            Tell us what you are trying to achieve. We will help you understand the options that make sense for your property.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-white text-navy text-sm font-bold hover:bg-blue-50 transition">
+              <span>Get Advice</span>
+              <span class="w-7 h-7 rounded-full bg-solarBlue text-white flex items-center justify-center">→</span>
+            </a>
+            <a href="tel:+13035550148" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition">
+              <span>Call Solar Team</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
+            onerror="this.src='https://placehold.co/700x500/0b2a5b/ffffff?text=Solar+Panels'"
+            alt="Solar panels under clear sky"
+            class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-xl border border-white/20"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SERVICE DETAIL VIEW ==================== -->
+  <main id="view-service-detail" class="hidden">
+    <div id="serviceDetailContainer"></div>
   </main>
 
   <!-- 12. Deep Navy Footer (No Newsletter Bar) -->
@@ -1119,10 +1197,10 @@
 
         <div class="lg:col-span-3 space-y-2.5 text-xs">
           <div class="font-bold text-white uppercase tracking-wider text-[10px] mb-3">Services</div>
-          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Solar Installation</a>
-          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Battery Storage</a>
-          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Maintenance &amp; Repair</a>
-          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Commercial Solar</a>
+          <a href="#services-page" onclick="openServiceDetail('residential'); return false;" class="block hover:text-white">Solar Installation</a>
+          <a href="#services-page" onclick="openServiceDetail('storage'); return false;" class="block hover:text-white">Battery Storage</a>
+          <a href="#services-page" onclick="openServiceDetail('maintenance'); return false;" class="block hover:text-white">Maintenance &amp; Repair</a>
+          <a href="#services-page" onclick="openServiceDetail('commercial'); return false;" class="block hover:text-white">Commercial Solar</a>
         </div>
 
         <div class="lg:col-span-3 space-y-2.5 text-xs">
@@ -1146,25 +1224,324 @@
   </footer>
 
   <script>
+    const SERVICES_DATA = [
+      {
+        id: 'residential',
+        num: '01',
+        category: 'Residential',
+        title: 'Solar Panel Installation',
+        shortDesc: 'Bring clean energy to your property with a solar system planned around your roof, energy usage, and future needs. From site assessment to system activation, we help make the process straightforward.',
+        footerNote: 'Residential',
+        img: 'https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1000&q=80',
+        bullets: [
+          'Property and roof assessment',
+          'Solar system design',
+          'Panel and inverter installation',
+          'System testing and handover',
+        ],
+        included: [
+          'Site and roof assessment',
+          'System design',
+          'Solar panel installation',
+          'Inverter configuration',
+          'System testing',
+        ],
+        features: [
+          'Property and roof assessment',
+          'Solar system design',
+          'Panel and inverter installation',
+          'System testing and handover',
+        ],
+      },
+      {
+        id: 'storage',
+        num: '02',
+        category: 'Storage',
+        title: 'Battery Storage & Backup',
+        shortDesc: 'Make more of the energy your solar panels produce. Battery storage can help you save surplus energy for later use and support selected essential loads during an outage, depending on system design.',
+        footerNote: 'Storage',
+        img: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1000&q=80',
+        bullets: [
+          'Battery capacity consultation',
+          'Hybrid inverter compatibility',
+          'Essential-load planning',
+          'Battery system integration',
+        ],
+        included: [
+          'Daily usage & backup review',
+          'Battery sizing recommendation',
+          'Hybrid inverter integration',
+          'Safe wall-mounted installation',
+          'App monitoring setup',
+        ],
+        features: [
+          'Battery capacity consultation',
+          'Hybrid inverter compatibility',
+          'Essential-load planning',
+          'Battery system integration',
+        ],
+      },
+      {
+        id: 'maintenance',
+        num: '03',
+        category: 'System Care',
+        title: 'Solar Maintenance & Repair',
+        shortDesc: "Protect your system's performance with scheduled inspections and responsive service. We help identify issues, maintain key components, and keep your system operating as intended.",
+        footerNote: 'System Care',
+        img: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=80',
+        bullets: [
+          'System health inspection',
+          'Panel and mounting checks',
+          'Inverter and connection review',
+          'Performance troubleshooting',
+        ],
+        included: [
+          'Visual & electrical inspection',
+          'Roof mounting & cable check',
+          'Inverter fault diagnostics',
+          'Output vs. forecast audit',
+          'Clear maintenance report',
+        ],
+        features: [
+          'System health inspection',
+          'Panel and mounting checks',
+          'Inverter and connection review',
+          'Performance troubleshooting',
+        ],
+      },
+      {
+        id: 'commercial',
+        num: '04',
+        category: 'Commercial',
+        title: 'Commercial Solar Solutions',
+        shortDesc: 'Help your business explore a more efficient energy strategy. We assess your facility, operating patterns, and project objectives to develop a solar solution for your commercial property.',
+        footerNote: 'Commercial',
+        img: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80',
+        bullets: [
+          'Commercial energy assessment',
+          'Rooftop feasibility review',
+          'System sizing and proposal',
+          'Installation coordination and monitoring options',
+        ],
+        included: [
+          'Commercial energy review',
+          'Rooftop feasibility',
+          'System planning',
+          'Project coordination',
+          'Monitoring options',
+        ],
+        features: [
+          'Commercial energy assessment',
+          'Rooftop feasibility review',
+          'System sizing and proposal',
+          'Installation coordination and monitoring options',
+        ],
+      },
+    ];
+
+    function renderServicesOverview() {
+      const container = document.getElementById('servicesOverviewList');
+      if (!container) return;
+      container.innerHTML = SERVICES_DATA.map((s) => `
+        <article class="lift-card bg-ice rounded-3xl p-6 sm:p-8 border border-slate-200/70 grid lg:grid-cols-12 gap-8 items-center reveal">
+          <div class="lg:col-span-5">
+            <img
+              src="${s.img}"
+              onerror="this.src='https://placehold.co/900x600/e2e8f0/0b2a5b?text=${encodeURIComponent(s.category)}'"
+              alt="${s.title}"
+              class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-sm"
+            />
+          </div>
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-solarBlue text-white text-xs font-extrabold flex items-center justify-center">${s.num}</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-solarBlue">${s.category}</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">${s.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">${s.shortDesc}</p>
+            <ul class="grid sm:grid-cols-1 gap-1.5 text-sm text-slate-600 pt-1">
+              ${s.bullets.map((b) => `<li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-solarBlue shrink-0"></span><span>${b}</span></li>`).join('')}
+            </ul>
+            <div class="pt-2">
+              <button onclick="openServiceDetail('${s.id}')" class="inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-navy hover:bg-navyDark text-white text-xs sm:text-sm font-semibold transition">
+                <span>View Service Details</span>
+                <span class="w-7 h-7 rounded-full bg-white text-navy flex items-center justify-center font-bold">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      container.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    }
+
+    function openServiceDetail(serviceId) {
+      const s = SERVICES_DATA.find((x) => x.id === serviceId) || SERVICES_DATA[0];
+      const others = SERVICES_DATA.filter((x) => x.id !== s.id);
+      const container = document.getElementById('serviceDetailContainer');
+      if (!container) return;
+
+      container.innerHTML = `
+        <!-- Detail Hero -->
+        <section class="bg-navy py-20 lg:py-24 px-5 sm:px-8 text-white">
+          <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-12 items-center reveal">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+                <span class="text-spark">⚡</span>
+                <span>${s.category}</span>
+              </div>
+              <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight leading-[1.08]">${s.title}</h1>
+              <p class="text-sm sm:text-base text-blue-100/85 max-w-xl leading-relaxed">${s.shortDesc}</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-solarBlue hover:bg-solarBlueHover text-white text-sm font-semibold transition">
+                  <span>Free Solar Assessment</span>
+                  <span class="w-7 h-7 rounded-full bg-white text-solarBlue flex items-center justify-center font-bold">→</span>
+                </a>
+                <button onclick="switchView('services')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold transition">
+                  <span>All Services</span>
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-6">
+              <img
+                src="${s.img}"
+                onerror="this.src='https://placehold.co/900x600/1e3a8a/ffffff?text=${encodeURIComponent(s.category)}'"
+                alt="${s.title}"
+                class="w-full h-[360px] sm:h-[420px] object-cover rounded-3xl shadow-2xl border border-white/15"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- 2-Column Scope Cards -->
+        <section class="py-20 bg-white px-5 sm:px-8">
+          <div class="max-w-[1440px] mx-auto grid md:grid-cols-2 gap-7 reveal">
+            <div class="bg-ice rounded-3xl p-8 sm:p-10 border border-slate-200/70 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-solarBlue text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                <span>⚡</span>
+                <span>What's Included</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">Everything covered in this service</h2>
+              <ul class="space-y-2.5 text-sm text-slate-600">
+                ${s.included.map((item) => `<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-solarBlue shrink-0"></span><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-solarBlue text-[11px] font-bold uppercase tracking-wider">
+                <span>✓</span>
+                <span>Key Features</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">How we deliver it</h2>
+              <ul class="space-y-2.5 text-sm text-slate-600">
+                ${s.features.map((item) => `<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-solarBlue shrink-0"></span><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Other Ways We Can Help (3-Card Cross-Sell) -->
+        <section class="py-20 bg-ice px-5 sm:px-8">
+          <div class="max-w-[1440px] mx-auto reveal">
+            <div class="mb-10">
+              <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-solarBlue mb-2">
+                <span class="w-2 h-2 rounded-full bg-spark"></span>
+                <span>Explore More</span>
+              </div>
+              <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy">Other ways we can help.</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              ${others.map((o) => `
+                <article class="lift-card bg-white rounded-3xl p-5 border border-slate-200/70 shadow-sm flex flex-col justify-between gap-6">
+                  <div>
+                    <div class="relative rounded-2xl overflow-hidden h-52 bg-slate-200">
+                      <img src="${o.img}" onerror="this.src='https://placehold.co/700x450/e2e8f0/0b2a5b?text=${encodeURIComponent(o.category)}'" alt="${o.title}" class="w-full h-full object-cover" />
+                      <span class="absolute top-3 left-3 w-8 h-8 rounded-full bg-white text-navy text-xs font-extrabold flex items-center justify-center shadow">${o.num}</span>
+                      <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-navy/95 text-white text-[10px] font-bold shadow"><span class="text-spark">⚡</span> ${o.category}</span>
+                    </div>
+                    <div class="pt-5 px-1">
+                      <h3 class="text-lg font-bold text-navy">${o.title}</h3>
+                      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${o.shortDesc}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between pt-4 border-t border-slate-100 px-1">
+                    <span class="text-xs font-semibold text-slate-400">${o.footerNote}</span>
+                    <button onclick="openServiceDetail('${o.id}')" class="w-9 h-9 rounded-full bg-solarBlue hover:bg-solarBlueHover text-white flex items-center justify-center font-bold transition">→</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- Final Blue CTA Banner -->
+        <section class="py-16 bg-white px-5 sm:px-8">
+          <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-navy via-[#0E3F8A] to-solarBlue rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-spark"></span>
+                <span>Free Solar Assessment</span>
+              </div>
+              <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Ready to See What<br />Solar Could Do for You?
+              </h2>
+              <p class="text-sm sm:text-base text-blue-100 max-w-xl leading-relaxed">
+                Start with a conversation. Tell us a little about your property and energy needs, and the LUMEVOLT team will help you understand your next steps.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-white text-navy text-sm font-bold hover:bg-blue-50 transition">
+                  <span>Get Free Assessment</span>
+                  <span class="w-7 h-7 rounded-full bg-solarBlue text-white flex items-center justify-center">→</span>
+                </a>
+                <a href="tel:+13035550148" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition">
+                  <span>Call Our Solar Team</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
+                onerror="this.src='https://placehold.co/700x500/0b2a5b/ffffff?text=Solar+Panels'"
+                alt="Solar panels under sunny sky"
+                class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-xl border border-white/20"
+              />
+            </div>
+          </div>
+        </section>
+      `;
+
+      switchView('service-detail');
+    }
+
     function switchView(view, sectionId) {
       const homeView = document.getElementById('view-home');
       const aboutView = document.getElementById('view-about');
-      if (view === 'about') {
-        homeView?.classList.add('hidden');
-        aboutView?.classList.remove('hidden');
-      } else {
-        aboutView?.classList.add('hidden');
-        homeView?.classList.remove('hidden');
-      }
+      const servicesView = document.getElementById('view-services');
+      const detailView = document.getElementById('view-service-detail');
 
+      homeView?.classList.add('hidden');
+      aboutView?.classList.add('hidden');
+      servicesView?.classList.add('hidden');
+      detailView?.classList.add('hidden');
+
+      let activeContainer = homeView;
+      if (view === 'about') activeContainer = aboutView;
+      else if (view === 'services') {
+        renderServicesOverview();
+        activeContainer = servicesView;
+      } else if (view === 'service-detail') {
+        activeContainer = detailView;
+      }
+      activeContainer?.classList.remove('hidden');
+
+      const navKey = view === 'service-detail' ? 'services' : view;
       document.querySelectorAll('header nav a[data-nav]').forEach((a) => {
-        const isActive = a.getAttribute('data-nav') === view;
+        const isActive = a.getAttribute('data-nav') === navKey;
         a.classList.toggle('text-white', isActive);
         a.classList.toggle('font-semibold', isActive);
       });
 
       // Trigger reveal animations for newly shown view
-      const activeContainer = view === 'about' ? aboutView : homeView;
       activeContainer?.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
       if (sectionId) {
