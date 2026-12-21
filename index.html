@@ -623,9 +623,9 @@
 
     <!-- 9. Mid-Page Blue Gradient CTA Banner (Bright Blue Left -> Deep Navy Right) -->
     <section class="py-10 bg-white px-5 sm:px-8">
-      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
             <span class="w-1.5 h-1.5 rounded-full bg-spark"></span>
             <span>Free Solar Assessment</span>
           </div>
@@ -645,12 +645,12 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="lg:col-span-5">
           <img
             src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
             onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Solar+Panels'"
             alt="Solar panels under sunny sky"
-            class="w-full max-w-[380px] aspect-square object-cover rounded-2xl shadow-xl border border-white/20"
+            class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover rounded-[1.5rem] shadow-xl border border-white/20"
           />
         </div>
       </div>
@@ -661,16 +661,16 @@
       <div class="max-w-[1440px] mx-auto reveal">
         <div class="grid lg:grid-cols-12 gap-8 items-end mb-12">
           <div class="lg:col-span-6">
-            <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-solarBlue mb-2">
-              <span class="w-2 h-2 rounded-full bg-spark"></span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-100 text-[11px] font-bold uppercase tracking-wider text-solarBlue mb-3 shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-solarBlue"></span>
               <span>Customer Stories</span>
             </div>
             <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy leading-tight">
-              A Brighter Experience,<br />From the First Call.
+              Trusted by Homes &amp; Businesses.
             </h2>
           </div>
-          <p class="lg:col-span-6 text-sm sm:text-base text-slate-600">
-            Hear how a clearer plan and a well-managed installation can make the move to solar feel easier.
+          <p class="lg:col-span-6 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Hear directly from property owners who worked with LUMEVOLT to plan, install, and care for their solar systems.
           </p>
         </div>
 
@@ -682,8 +682,7 @@
             </div>
             <div class="pt-4 border-t border-slate-100">
               <div class="text-sm font-bold text-navy">Jordan Miller</div>
-              <div class="text-xs text-slate-500">Homeowner</div>
-              <div class="text-[11px] font-semibold text-solarBlue mt-1">7.6 kW rooftop system • Aurora, CO</div>
+              <div class="text-xs text-slate-500">Homeowner • Aurora, CO</div>
             </div>
           </div>
 
@@ -694,8 +693,7 @@
             </div>
             <div class="pt-4 border-t border-slate-100">
               <div class="text-sm font-bold text-navy">Ava Thompson</div>
-              <div class="text-xs text-slate-500">Homeowner</div>
-              <div class="text-[11px] font-semibold text-solarBlue mt-1">9.2 kW system with battery • Lakewood, CO</div>
+              <div class="text-xs text-slate-500">Homeowner • Lakewood, CO</div>
             </div>
           </div>
 
@@ -706,58 +704,39 @@
             </div>
             <div class="pt-4 border-t border-slate-100">
               <div class="text-sm font-bold text-navy">Daniel Brooks</div>
-              <div class="text-xs text-slate-500">Operations Manager</div>
-              <div class="text-[11px] font-semibold text-solarBlue mt-1">145 kW commercial rooftop • Commerce City, CO</div>
+              <div class="text-xs text-slate-500">Operations Manager • Commerce City, CO</div>
             </div>
           </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <a href="#testimonials-page" onclick="switchView('testimonials'); return false;" class="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-navy hover:bg-navyDark text-white text-sm font-semibold transition">
+            <span>Read More Customer Stories</span>
+            <span class="w-7 h-7 rounded-full bg-solarBlue text-white flex items-center justify-center font-bold">→</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 11. Inline "Get Your Free Solar Quote" Band -->
+    <!-- 11. Free Solar Quote Form -->
     <section id="quote" class="py-24 bg-navy px-5 sm:px-8">
       <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-12 items-start reveal">
         <div class="lg:col-span-5 text-white space-y-6">
           <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-200">
             <span class="w-2 h-2 rounded-full bg-spark"></span>
-            <span>Let's Talk Solar</span>
+            <span>Free Solar Assessment</span>
           </div>
           <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            Get Your Free<br />Solar Quote.
+            Request Your Free<br />Solar Quote.
           </h2>
           <p class="text-sm sm:text-base text-blue-100/85 leading-relaxed">
-            Tell us about your project. Share a few details and our team will get back to you to discuss your property, energy goals, and possible next steps.
+            Tell us a little about your property and energy usage. We'll prepare a clear, no-obligation solar plan tailored to your goals.
           </p>
-
-          <div class="space-y-4 pt-3 text-sm">
-            <div class="flex items-center gap-3.5">
-              <span class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 text-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <div>
-                <div class="text-xs text-blue-200">Call us</div>
-                <div class="font-bold">+1 (303) 555-0148</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3.5">
-              <span class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 text-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </span>
-              <div>
-                <div class="text-xs text-blue-200">Email quotes</div>
-                <div class="font-bold">quotes@lumevolt.com</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3.5">
-              <span class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4 text-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </span>
-              <div>
-                <div class="text-xs text-blue-200">Office hours</div>
-                <div class="font-bold">Mon–Fri 9:00 AM–6:00 PM • Sat 10:00 AM–2:00 PM</div>
-              </div>
-            </div>
-          </div>
+          <ul class="space-y-3 pt-2 text-sm text-blue-100">
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-solarBlue text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>No-pressure consultation</span></li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-solarBlue text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Custom system sizing &amp; output estimate</span></li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-solarBlue text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Residential &amp; commercial properties</span></li>
+          </ul>
         </div>
 
         <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 shadow-2xl">
@@ -772,58 +751,34 @@
                 <input name="email" type="email" required placeholder="jordan@yourmail.com" class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue" />
               </div>
             </div>
-
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-navy mb-1.5">Phone Number</label>
                 <input name="phone" placeholder="+1 (303) 000-0000" class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-navy mb-1.5">Property Type</label>
-                <select name="propertyType" class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue">
-                  <option>Home</option>
-                  <option>Commercial Building</option>
-                  <option>Warehouse / Industrial</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
                 <label class="block text-xs font-bold text-navy mb-1.5">Service Interested In</label>
                 <select name="service" class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue">
-                  <option>Solar Installation</option>
+                  <option>Residential Solar</option>
                   <option>Battery Storage &amp; Backup</option>
                   <option>Maintenance &amp; Repair</option>
                   <option>Commercial Solar</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-navy mb-1.5">Property Location</label>
-                <input name="location" placeholder="City or ZIP / Postcode" class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue" />
-              </div>
             </div>
-
             <div>
-              <label class="block text-xs font-bold text-navy mb-1.5">Average Monthly Electricity Bill (Optional)</label>
-              <input name="bill" placeholder="e.g. $180" class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue" />
+              <label class="block text-xs font-bold text-navy mb-1.5">Property Location / ZIP</label>
+              <input name="location" placeholder="City or ZIP / Postcode" class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue" />
             </div>
-
-            <div>
-              <label class="block text-xs font-bold text-navy mb-1.5">Message</label>
-              <textarea name="notes" rows="3" placeholder="Tell us about your roof, energy goals, or questions." class="w-full px-4 py-3 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:border-solarBlue resize-none"></textarea>
-            </div>
-
             <button type="submit" class="w-full py-3.5 rounded-full bg-solarBlue hover:bg-solarBlueHover text-white text-sm font-bold shadow-lg transition">
-              Request My Free Solar Quote →
+              Get My Free Solar Assessment →
             </button>
-            <p class="text-[11px] text-slate-400 text-center">By submitting, you agree to be contacted about your enquiry. We never share your details.</p>
           </form>
 
           <div id="quoteSuccess" class="hidden text-center py-10 space-y-3">
             <div class="w-14 h-14 rounded-full bg-spark/40 text-navy flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
-            <h3 class="text-xl font-bold text-navy">Quote Request Received!</h3>
-            <p class="text-sm text-slate-500 max-w-sm mx-auto">Thanks for reaching out. A LUMEVOLT solar specialist will contact you shortly with next steps.</p>
+            <h3 class="text-xl font-bold text-navy">Request Received!</h3>
+            <p class="text-sm text-slate-500 max-w-sm mx-auto">Thanks for reaching out to LUMEVOLT. A solar specialist will contact you within one business day.</p>
           </div>
         </div>
       </div>
@@ -832,31 +787,30 @@
 
   <!-- ==================== ABOUT US VIEW ==================== -->
   <main id="view-about" class="hidden">
-    <!-- A1. About Hero (Square-Balanced Outdoor Solar Engineer) -->
+    <!-- A1. About Hero (Deep Navy) -->
     <section class="bg-navy py-20 lg:py-24 px-5 sm:px-8 text-white">
       <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-12 items-center reveal">
         <div class="lg:col-span-6 space-y-5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-blue-100">
             <span class="w-1.5 h-1.5 rounded-full bg-spark"></span>
-            <span>About Lumevolt</span>
+            <span>About LUMEVOLT</span>
           </div>
           <h1 class="text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.08]">
-            A More Thoughtful<br />Way to Power<br />What Matters.
+            Clarity, Care &amp;<br />Dependable Solar<br />Since Day One.
           </h1>
           <p class="text-sm sm:text-base text-blue-100/85 max-w-xl leading-relaxed">
-            At LUMEVOLT, we believe moving to solar should feel clear, practical, and personal. We help homeowners and businesses explore renewable energy with solutions shaped around their properties, energy needs, and long-term plans.
+            We believe going solar should feel straightforward. LUMEVOLT pairs honest property assessments with clean installation practices and long-term support across residential and commercial projects.
           </p>
         </div>
-
-        <div class="lg:col-span-6 flex lg:justify-end">
-          <div class="relative w-full max-w-[440px]">
+        <div class="lg:col-span-6">
+          <div class="relative w-full">
             <img
               src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"
               onerror="this.src='https://placehold.co/700x700/1e3a8a/ffffff?text=Solar+Engineer'"
               alt="Solar engineer in safety gear inspecting panels outdoors"
-              class="w-full aspect-square object-cover rounded-3xl shadow-2xl border border-white/15"
+              class="w-full h-[360px] sm:h-[420px] object-cover rounded-3xl shadow-2xl border border-white/15"
             />
-            <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md text-navy rounded-full px-4 py-2 shadow-lg inline-flex items-center gap-2 text-xs font-bold">
+            <div class="absolute bottom-5 left-5 bg-white/95 backdrop-blur-md text-navy rounded-full px-4 py-2 shadow-lg inline-flex items-center gap-2 text-xs font-bold">
               <span class="w-2.5 h-2.5 rounded-full bg-spark"></span>
               <span>Serving Colorado's Front Range</span>
             </div>
@@ -1094,9 +1048,9 @@
 
     <!-- A6. Start Solar Today CTA Card -->
     <section class="py-16 bg-white px-5 sm:px-8">
-      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-spark"></span>
             <span>Start Solar Today</span>
           </div>
@@ -1116,12 +1070,12 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="lg:col-span-5">
           <img
             src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80"
             onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Solar+Panels'"
             alt="Solar array under blue sky"
-            class="w-full max-w-[380px] aspect-square object-cover rounded-2xl shadow-xl border border-white/20"
+            class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover rounded-[1.5rem] shadow-xl border border-white/20"
           />
         </div>
       </div>
@@ -1167,9 +1121,9 @@
 
     <!-- S3. Not Sure Which Service CTA -->
     <section class="pb-20 bg-white px-5 sm:px-8">
-      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-spark"></span>
             <span>Our Recommendation</span>
           </div>
@@ -1189,12 +1143,12 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="lg:col-span-5">
           <img
             src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
             onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Solar+Panels'"
             alt="Solar panels under clear sky"
-            class="w-full max-w-[380px] aspect-square object-cover rounded-2xl shadow-xl border border-white/20"
+            class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover rounded-[1.5rem] shadow-xl border border-white/20"
           />
         </div>
       </div>
@@ -1386,9 +1340,9 @@
 
     <!-- P4. CTA Banner -->
     <section class="pb-20 bg-white px-5 sm:px-8">
-      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-spark"></span>
             <span>Book Your Assessment</span>
           </div>
@@ -1408,12 +1362,12 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="lg:col-span-5">
           <img
             src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=900&q=80"
             onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Residential+Solar'"
             alt="Residential rooftop solar panels"
-            class="w-full max-w-[380px] aspect-square object-cover rounded-2xl shadow-xl border border-white/20"
+            class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover rounded-[1.5rem] shadow-xl border border-white/20"
           />
         </div>
       </div>
@@ -1559,9 +1513,9 @@
 
     <!-- T4. CTA Banner -->
     <section class="pb-20 bg-white px-5 sm:px-8">
-      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-spark"></span>
             <span>Your Project Next</span>
           </div>
@@ -1581,12 +1535,12 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="lg:col-span-5">
           <img
             src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80"
             onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Solar+Home'"
             alt="Solar powered homes"
-            class="w-full max-w-[380px] aspect-square object-cover rounded-2xl shadow-xl border border-white/20"
+            class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover rounded-[1.5rem] shadow-xl border border-white/20"
           />
         </div>
       </div>
@@ -1739,9 +1693,9 @@
 
     <!-- F3. Still Have Questions CTA -->
     <section class="pb-20 bg-white px-5 sm:px-8">
-      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-spark"></span>
             <span>We're Here to Help</span>
           </div>
@@ -1761,12 +1715,12 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="lg:col-span-5">
           <img
             src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80"
             onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Solar+Specialist'"
             alt="Solar specialist ready to help"
-            class="w-full max-w-[380px] aspect-square object-cover object-top rounded-2xl shadow-xl border border-white/20"
+            class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover object-top rounded-[1.5rem] shadow-xl border border-white/20"
           />
         </div>
       </div>
@@ -1948,9 +1902,9 @@
 
     <!-- C4. Smarter Energy Plan CTA -->
     <section class="py-16 bg-white px-5 sm:px-8">
-      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-spark"></span>
             <span>Free Solar Quote</span>
           </div>
@@ -1970,12 +1924,12 @@
             </a>
           </div>
         </div>
-        <div class="lg:col-span-5 flex lg:justify-end">
+        <div class="lg:col-span-5">
           <img
             src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
             onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Solar+Panels'"
             alt="Solar panels under sunny sky"
-            class="w-full max-w-[380px] aspect-square object-cover rounded-2xl shadow-xl border border-white/20"
+            class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover rounded-[1.5rem] shadow-xl border border-white/20"
           />
         </div>
       </div>
@@ -2174,16 +2128,16 @@
       const container = document.getElementById('servicesOverviewList');
       if (!container) return;
       container.innerHTML = SERVICES_DATA.map((s) => `
-        <article class="lift-card bg-ice rounded-3xl p-6 sm:p-8 border border-slate-200/70 grid lg:grid-cols-12 gap-8 items-center reveal">
+        <article class="lift-card bg-ice rounded-3xl p-3 border border-slate-200/70 grid lg:grid-cols-12 gap-0 items-stretch overflow-hidden reveal">
           <div class="lg:col-span-5">
             <img
               src="${s.img}"
               onerror="this.src='https://placehold.co/900x600/e2e8f0/0b2a5b?text=${encodeURIComponent(s.category)}'"
               alt="${s.title}"
-              class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-sm"
+              class="w-full h-full min-h-[260px] sm:min-h-[280px] object-cover rounded-2xl shadow-sm"
             />
           </div>
-          <div class="lg:col-span-7 space-y-4">
+          <div class="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-center space-y-4">
             <div class="flex items-center gap-3">
               <span class="w-8 h-8 rounded-full bg-solarBlue text-white text-xs font-extrabold flex items-center justify-center">${s.num}</span>
               <span class="text-[11px] font-bold uppercase tracking-wider text-solarBlue">${s.category}</span>
@@ -2307,9 +2261,9 @@
 
         <!-- Final Blue CTA Banner -->
         <section class="py-16 bg-white px-5 sm:px-8">
-          <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
-            <div class="lg:col-span-7 space-y-5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+          <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-solarBlue via-[#0E4A9F] to-navy rounded-[2rem] p-3 grid lg:grid-cols-12 gap-4 items-stretch text-white shadow-2xl reveal">
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+              <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
                 <span class="w-2 h-2 rounded-full bg-spark"></span>
                 <span>Free Solar Assessment</span>
               </div>
@@ -2329,12 +2283,12 @@
                 </a>
               </div>
             </div>
-            <div class="lg:col-span-5 flex lg:justify-end">
+            <div class="lg:col-span-5">
               <img
                 src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
                 onerror="this.src='https://placehold.co/600x600/0b2a5b/ffffff?text=Solar+Panels'"
                 alt="Solar panels under sunny sky"
-                class="w-full max-w-[380px] aspect-square object-cover rounded-2xl shadow-xl border border-white/20"
+                class="w-full h-full min-h-[280px] lg:min-h-[360px] object-cover rounded-[1.5rem] shadow-xl border border-white/20"
               />
             </div>
           </div>
