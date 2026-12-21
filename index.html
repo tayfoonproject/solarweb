@@ -82,7 +82,7 @@
   <!-- 1. Top Navy Navbar -->
   <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-white/10">
     <div class="w-full px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-2 shrink-0">
+      <a href="#home" onclick="switchView('home'); return false;" class="flex items-center gap-2 shrink-0">
         <div class="w-8 h-8 rounded-lg bg-spark text-navy flex items-center justify-center font-extrabold shadow-sm">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
         </div>
@@ -90,17 +90,17 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-blue-100/90">
-        <a href="#home" class="text-white font-semibold">Home</a>
-        <a href="#about" class="hover:text-white transition">About Us</a>
-        <a href="#services" class="hover:text-white transition">Services</a>
-        <a href="#process" class="hover:text-white transition">Our Process</a>
-        <a href="#testimonials" class="hover:text-white transition">Testimonials</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
-        <a href="#quote" class="hover:text-white transition">Contact</a>
+        <a href="#home" data-nav="home" onclick="switchView('home'); return false;" class="text-white font-semibold hover:text-white transition">Home</a>
+        <a href="#about-page" data-nav="about" onclick="switchView('about'); return false;" class="hover:text-white transition">About Us</a>
+        <a href="#services" onclick="switchView('home', 'services'); return false;" class="hover:text-white transition">Services</a>
+        <a href="#process" onclick="switchView('home', 'process'); return false;" class="hover:text-white transition">Our Process</a>
+        <a href="#testimonials" onclick="switchView('home', 'testimonials'); return false;" class="hover:text-white transition">Testimonials</a>
+        <a href="#faq" onclick="switchView('home', 'faq'); return false;" class="hover:text-white transition">FAQ</a>
+        <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="hover:text-white transition">Contact</a>
       </nav>
 
       <div class="flex items-center gap-3 shrink-0">
-        <a href="#quote" class="inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-solarBlue hover:bg-solarBlueHover text-white text-[13px] font-semibold shadow-sm transition">
+        <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-solarBlue hover:bg-solarBlueHover text-white text-[13px] font-semibold shadow-sm transition">
           <span>Get a Free Quote</span>
           <span class="w-6 h-6 rounded-full bg-white text-solarBlue flex items-center justify-center text-xs font-bold">→</span>
         </a>
@@ -111,19 +111,20 @@
     </div>
 
     <div id="mobileMenu" class="hidden lg:hidden bg-navyDark border-t border-white/10 px-4 py-3 space-y-1 text-sm text-blue-100">
-      <a href="#home" onclick="toggleMobileMenu(false)" class="block px-4 py-2 rounded-lg hover:bg-white/10">Home</a>
-      <a href="#about" onclick="toggleMobileMenu(false)" class="block px-4 py-2 rounded-lg hover:bg-white/10">About Us</a>
-      <a href="#services" onclick="toggleMobileMenu(false)" class="block px-4 py-2 rounded-lg hover:bg-white/10">Services</a>
-      <a href="#process" onclick="toggleMobileMenu(false)" class="block px-4 py-2 rounded-lg hover:bg-white/10">Our Process</a>
-      <a href="#testimonials" onclick="toggleMobileMenu(false)" class="block px-4 py-2 rounded-lg hover:bg-white/10">Testimonials</a>
-      <a href="#faq" onclick="toggleMobileMenu(false)" class="block px-4 py-2 rounded-lg hover:bg-white/10">FAQ</a>
-      <a href="#quote" onclick="toggleMobileMenu(false)" class="block px-4 py-2 rounded-lg hover:bg-white/10">Contact</a>
+      <a href="#home" onclick="switchView('home'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Home</a>
+      <a href="#about-page" onclick="switchView('about'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">About Us</a>
+      <a href="#services" onclick="switchView('home', 'services'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Services</a>
+      <a href="#process" onclick="switchView('home', 'process'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Our Process</a>
+      <a href="#testimonials" onclick="switchView('home', 'testimonials'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Testimonials</a>
+      <a href="#faq" onclick="switchView('home', 'faq'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">FAQ</a>
+      <a href="#quote" onclick="switchView('home', 'quote'); toggleMobileMenu(false); return false;" class="block px-4 py-2 rounded-lg hover:bg-white/10">Contact</a>
     </div>
   </header>
 
-  <main id="home">
+  <!-- ==================== HOME VIEW ==================== -->
+  <main id="view-home">
     <!-- 2. Full-Bleed Dark Navy Hero + Frosted KPI Cards -->
-    <section class="relative bg-navy overflow-hidden pt-20 pb-14 lg:pt-28 lg:pb-20 px-4 sm:px-8">
+    <section id="home" class="relative bg-navy overflow-hidden pt-20 pb-14 lg:pt-28 lg:pb-20 px-4 sm:px-8">
       <img
         src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80"
         onerror="this.style.display='none'"
@@ -800,27 +801,295 @@
     </section>
   </main>
 
-  <!-- 12. Deep Navy Footer with Newsletter Bar -->
-  <footer class="bg-navyDark text-blue-100/85 pt-14 pb-10 px-5 sm:px-8 border-t border-white/10">
-    <div class="max-w-[1440px] mx-auto space-y-12">
-      <!-- Newsletter Bar -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-spark/20 text-spark flex items-center justify-center shrink-0 font-bold">✉</div>
-          <div>
-            <h3 class="text-lg font-bold text-white">Unlock updates, news and more</h3>
-            <p class="text-xs text-blue-200/80 mt-0.5">Solar tips, incentive updates, and LUMEVOLT project news. One email a month, no spam.</p>
+  <!-- ==================== ABOUT US VIEW ==================== -->
+  <main id="view-about" class="hidden">
+    <!-- A1. About Hero (Deep Navy) -->
+    <section class="bg-navy py-20 lg:py-24 px-5 sm:px-8 text-white">
+      <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-12 items-center reveal">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+            <span class="text-spark">⚡</span>
+            <span>About Lumevolt</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.08]">
+            A More Thoughtful<br />Way to Power<br />What Matters.
+          </h1>
+          <p class="text-sm sm:text-base text-blue-100/85 max-w-xl leading-relaxed">
+            At LUMEVOLT, we believe moving to solar should feel clear, practical, and personal. We help homeowners and businesses explore renewable energy with solutions shaped around their properties, energy needs, and long-term plans.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 relative">
+          <img
+            src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
+            onerror="this.src='https://placehold.co/900x600/1e3a8a/ffffff?text=Solar+Team+Inspection'"
+            alt="Solar engineer inspecting panels"
+            class="w-full h-[360px] sm:h-[420px] object-cover rounded-3xl shadow-2xl border border-white/15"
+          />
+          <div class="absolute bottom-5 left-5 bg-white/95 backdrop-blur-md text-navy rounded-full px-4 py-2 shadow-lg inline-flex items-center gap-2 text-xs font-bold">
+            <span class="w-5 h-5 rounded-full bg-spark text-navy flex items-center justify-center text-[10px]">⚡</span>
+            <span>Serving Local Homes &amp; Businesses</span>
           </div>
         </div>
-        <form onsubmit="submitNewsletter(event)" class="flex w-full lg:w-auto gap-2">
-          <input type="email" required placeholder="Your email address" class="flex-1 lg:w-64 px-4 py-2.5 rounded-full bg-navy border border-white/20 text-sm text-white placeholder:text-blue-200/50 focus:outline-none focus:border-solarBlue" />
-          <button type="submit" class="inline-flex items-center gap-2 pl-5 pr-2 py-2 rounded-full bg-solarBlue hover:bg-solarBlueHover text-white text-xs font-bold shrink-0 transition">
-            <span>Subscribe</span>
-            <span class="w-6 h-6 rounded-full bg-white text-solarBlue flex items-center justify-center">→</span>
-          </button>
-        </form>
       </div>
+    </section>
 
+    <!-- A2. Our Story + 3 Bright Blue KPI Cards -->
+    <section class="py-24 bg-white px-5 sm:px-8">
+      <div class="max-w-[1440px] mx-auto space-y-14 reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-solarBlue mb-2">
+              <span class="w-2 h-2 rounded-full bg-spark"></span>
+              <span>Our Story</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy leading-tight">
+              Built on<br />listening first.
+            </h2>
+          </div>
+          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p>
+              Energy decisions have a lasting impact on how we live and work. That is why our approach begins with listening. We take time to understand each property, explain the available options, and guide customers through the decisions involved in going solar.
+            </p>
+            <p>
+              Our goal is simple: make clean energy easier to understand and easier to act on. Since our first rooftop project in 2014, that idea has shaped every assessment, proposal, and installation we deliver.
+            </p>
+            <div class="pt-2 text-xs font-bold text-navy border-l-2 border-solarBlue pl-4">
+              "Choosing the right panel matters—but choosing an honest, accountable installer matters more."
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="lift-card bg-solarBlue rounded-3xl p-8 text-white shadow-lg">
+            <div class="text-4xl font-extrabold">1,000+</div>
+            <div class="text-sm font-bold mt-2">Installations Completed</div>
+            <p class="text-xs text-blue-100 mt-1 leading-relaxed">Homes and businesses powered by LUMEVOLT systems.</p>
+          </div>
+          <div class="lift-card bg-solarBlue rounded-3xl p-8 text-white shadow-lg">
+            <div class="text-4xl font-extrabold">45</div>
+            <div class="text-sm font-bold mt-2">Years of Combined Experience</div>
+            <p class="text-xs text-blue-100 mt-1 leading-relaxed">Across solar design, electrical work, and project management.</p>
+          </div>
+          <div class="lift-card bg-solarBlue rounded-3xl p-8 text-white shadow-lg">
+            <div class="text-4xl font-extrabold">25-Year</div>
+            <div class="text-sm font-bold mt-2">Product Warranty Options</div>
+            <p class="text-xs text-blue-100 mt-1 leading-relaxed">Available on selected panels and performance guarantees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A3. Mission & Vision -->
+    <section class="py-24 bg-ice px-5 sm:px-8">
+      <div class="max-w-[1440px] mx-auto reveal">
+        <div class="mb-10">
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-solarBlue mb-2">
+            <span class="w-2 h-2 rounded-full bg-spark"></span>
+            <span>Mission &amp; Vision</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy leading-tight">
+            What drives every project we take on.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="lift-card bg-solarBlue rounded-3xl p-8 sm:p-10 text-white flex flex-col justify-between gap-12 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-full bg-white text-solarBlue text-xs font-extrabold flex items-center justify-center">01</span>
+              <span class="text-spark text-lg">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-extrabold">Our Mission</h3>
+              <p class="text-sm text-blue-100 mt-2 leading-relaxed">
+                To make dependable solar energy more accessible through thoughtful system planning, quality installation practices, and helpful ongoing support.
+              </p>
+            </div>
+          </div>
+
+          <div class="lift-card bg-navy rounded-3xl p-8 sm:p-10 text-white flex flex-col justify-between gap-12 shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-full bg-white text-navy text-xs font-extrabold flex items-center justify-center">02</span>
+              <span class="text-spark text-lg">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-extrabold">Our Vision</h3>
+              <p class="text-sm text-blue-100/85 mt-2 leading-relaxed">
+                A future where homes and businesses can make confident energy choices and contribute to a cleaner, more resilient energy landscape.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4. Our Values (Balanced 3x2 Grid) -->
+    <section class="py-24 bg-white px-5 sm:px-8">
+      <div class="max-w-[1440px] mx-auto reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-end mb-12">
+          <div class="lg:col-span-6">
+            <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-solarBlue mb-2">
+              <span class="w-2 h-2 rounded-full bg-spark"></span>
+              <span>Our Values</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy leading-tight">
+              The principles behind every recommendation.
+            </h2>
+          </div>
+          <p class="lg:col-span-6 text-sm sm:text-base text-slate-600">
+            Six commitments guide how we plan, install, and support each solar project.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="lift-card bg-ice rounded-2xl p-7 border border-slate-200/70 space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-white text-solarBlue text-xs font-extrabold flex items-center justify-center shadow-sm">01</span>
+              <span class="text-solarBlue/70 text-sm">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-navy">Clarity</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">We explain the details without unnecessary jargon.</p>
+            </div>
+          </div>
+          <div class="lift-card bg-ice rounded-2xl p-7 border border-slate-200/70 space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-white text-solarBlue text-xs font-extrabold flex items-center justify-center shadow-sm">02</span>
+              <span class="text-solarBlue/70 text-sm">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-navy">Integrity</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">We make recommendations based on the project, not a one-size-fits-all pitch.</p>
+            </div>
+          </div>
+          <div class="lift-card bg-ice rounded-2xl p-7 border border-slate-200/70 space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-white text-solarBlue text-xs font-extrabold flex items-center justify-center shadow-sm">03</span>
+              <span class="text-solarBlue/70 text-sm">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-navy">Craftsmanship</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">We value careful planning, safe installation, and attention to detail.</p>
+            </div>
+          </div>
+          <div class="lift-card bg-ice rounded-2xl p-7 border border-slate-200/70 space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-white text-solarBlue text-xs font-extrabold flex items-center justify-center shadow-sm">04</span>
+              <span class="text-solarBlue/70 text-sm">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-navy">Responsibility</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">We encourage realistic expectations about performance, savings, and system limitations.</p>
+            </div>
+          </div>
+          <div class="lift-card bg-ice rounded-2xl p-7 border border-slate-200/70 space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-white text-solarBlue text-xs font-extrabold flex items-center justify-center shadow-sm">05</span>
+              <span class="text-solarBlue/70 text-sm">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-navy">Support</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">We aim to be a helpful partner before, during, and after installation.</p>
+            </div>
+          </div>
+          <div class="lift-card bg-ice rounded-2xl p-7 border border-slate-200/70 space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-white text-solarBlue text-xs font-extrabold flex items-center justify-center shadow-sm">06</span>
+              <span class="text-solarBlue/70 text-sm">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-navy">Reliability</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">We stand behind our work with proven equipment and responsive local care.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5. Why Choose LUMEVOLT (Dark Navy Checklist) -->
+    <section class="py-24 bg-navy px-5 sm:px-8 text-white">
+      <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-12 items-center reveal">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+            <span class="text-spark">⚡</span>
+            <span>Why Choose Us</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Why Choose<br />LUMEVOLT?
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100/85 leading-relaxed">
+            From the first conversation to years after activation, you work with one accountable team.
+          </p>
+          <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-white text-navy text-xs sm:text-sm font-bold hover:bg-blue-50 transition">
+            <span>Talk With Our Team</span>
+            <span class="w-7 h-7 rounded-full bg-solarBlue text-white flex items-center justify-center">→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <span class="w-8 h-8 rounded-full bg-solarBlue text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span class="text-sm sm:text-base font-semibold">Personalized property assessments</span>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <span class="w-8 h-8 rounded-full bg-solarBlue text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span class="text-sm sm:text-base font-semibold">Straightforward project proposals</span>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <span class="w-8 h-8 rounded-full bg-solarBlue text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span class="text-sm sm:text-base font-semibold">Residential and commercial expertise</span>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <span class="w-8 h-8 rounded-full bg-solarBlue text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span class="text-sm sm:text-base font-semibold">Battery and backup options</span>
+          </div>
+          <div class="flex items-center gap-4 px-5 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <span class="w-8 h-8 rounded-full bg-solarBlue text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span class="text-sm sm:text-base font-semibold">Maintenance and performance support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A6. Start Solar Today CTA Card -->
+    <section class="py-16 bg-white px-5 sm:px-8">
+      <div class="max-w-[1440px] mx-auto bg-gradient-to-r from-navy via-[#0E3F8A] to-solarBlue rounded-[2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center text-white shadow-2xl reveal">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-spark"></span>
+            <span>Start Solar Today</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Let's Find the Right<br />Solar Path for You.
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100 max-w-xl leading-relaxed">
+            Share a few details about your property and goals. We'll help you understand what solar could look like for you, with no pressure and no jargon.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-white text-navy text-sm font-bold hover:bg-blue-50 transition">
+              <span>Talk With Our Team</span>
+              <span class="w-7 h-7 rounded-full bg-solarBlue text-white flex items-center justify-center">→</span>
+            </a>
+            <a href="#services" onclick="switchView('home', 'services'); return false;" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition">
+              <span>Explore Our Services</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80"
+            onerror="this.src='https://placehold.co/700x500/0b2a5b/ffffff?text=Solar+Panels'"
+            alt="Solar array under blue sky"
+            class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-xl border border-white/20"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Deep Navy Footer (No Newsletter Bar) -->
+  <footer class="bg-navyDark text-blue-100/85 pt-14 pb-10 px-5 sm:px-8 border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto space-y-12">
       <!-- Footer Columns -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
         <div class="lg:col-span-4 space-y-3">
@@ -842,24 +1111,24 @@
 
         <div class="lg:col-span-2 space-y-2.5 text-xs">
           <div class="font-bold text-white uppercase tracking-wider text-[10px] mb-3">Company</div>
-          <a href="#home" class="block hover:text-white">Home</a>
-          <a href="#about" class="block hover:text-white">About Us</a>
-          <a href="#process" class="block hover:text-white">Our Process</a>
-          <a href="#testimonials" class="block hover:text-white">Testimonials</a>
+          <a href="#home" onclick="switchView('home'); return false;" class="block hover:text-white">Home</a>
+          <a href="#about-page" onclick="switchView('about'); return false;" class="block hover:text-white">About Us</a>
+          <a href="#process" onclick="switchView('home', 'process'); return false;" class="block hover:text-white">Our Process</a>
+          <a href="#testimonials" onclick="switchView('home', 'testimonials'); return false;" class="block hover:text-white">Testimonials</a>
         </div>
 
         <div class="lg:col-span-3 space-y-2.5 text-xs">
           <div class="font-bold text-white uppercase tracking-wider text-[10px] mb-3">Services</div>
-          <a href="#services" class="block hover:text-white">Solar Installation</a>
-          <a href="#services" class="block hover:text-white">Battery Storage</a>
-          <a href="#services" class="block hover:text-white">Maintenance &amp; Repair</a>
-          <a href="#services" class="block hover:text-white">Commercial Solar</a>
+          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Solar Installation</a>
+          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Battery Storage</a>
+          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Maintenance &amp; Repair</a>
+          <a href="#services" onclick="switchView('home', 'services'); return false;" class="block hover:text-white">Commercial Solar</a>
         </div>
 
         <div class="lg:col-span-3 space-y-2.5 text-xs">
           <div class="font-bold text-white uppercase tracking-wider text-[10px] mb-3">Support</div>
-          <a href="#faq" class="block hover:text-white">FAQ</a>
-          <a href="#quote" class="block hover:text-white">Contact</a>
+          <a href="#faq" onclick="switchView('home', 'faq'); return false;" class="block hover:text-white">FAQ</a>
+          <a href="#quote" onclick="switchView('home', 'quote'); return false;" class="block hover:text-white">Contact</a>
           <a href="#privacy" class="block hover:text-white">Privacy Policy</a>
           <a href="#terms" class="block hover:text-white">Terms of Service</a>
         </div>
@@ -877,6 +1146,36 @@
   </footer>
 
   <script>
+    function switchView(view, sectionId) {
+      const homeView = document.getElementById('view-home');
+      const aboutView = document.getElementById('view-about');
+      if (view === 'about') {
+        homeView?.classList.add('hidden');
+        aboutView?.classList.remove('hidden');
+      } else {
+        aboutView?.classList.add('hidden');
+        homeView?.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('header nav a[data-nav]').forEach((a) => {
+        const isActive = a.getAttribute('data-nav') === view;
+        a.classList.toggle('text-white', isActive);
+        a.classList.toggle('font-semibold', isActive);
+      });
+
+      // Trigger reveal animations for newly shown view
+      const activeContainer = view === 'about' ? aboutView : homeView;
+      activeContainer?.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      if (sectionId) {
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
     function toggleMobileMenu(forceState) {
       const menu = document.getElementById('mobileMenu');
       if (!menu) return;
@@ -896,14 +1195,6 @@
       e.preventDefault();
       document.getElementById('quoteForm')?.classList.add('hidden');
       document.getElementById('quoteSuccess')?.classList.remove('hidden');
-    }
-
-    function submitNewsletter(e) {
-      e.preventDefault();
-      const input = e.target.querySelector('input[type="email"]');
-      if (input) input.value = '';
-      const btn = e.target.querySelector('button span');
-      if (btn) btn.textContent = 'Subscribed!';
     }
 
     // Smooth scroll-reveal observer
