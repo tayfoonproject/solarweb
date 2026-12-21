@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLVORA® — Solar Energy & Renewable Power Solutions</title>
+  <meta name="description" content="SOLVORA makes clean energy simpler with tailored solar systems for homes and businesses." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111315'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23B6E35E'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#F6F5F0',
+            charcoal: '#111315',
+            limeDot: '#B6E35E',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .font-serif-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .sky-hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 250, 224, 0.9) 0%, rgba(255, 250, 224, 0) 36%),
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(180deg, #9CCEF7 0%, #C7E4FA 54%, #F2F7FB 88%, #FFFFFF 100%);
+    }
+    .sky-cta {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 80% 35%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 45%),
+        linear-gradient(180deg, #CBE5FB 0%, #8FC5F4 60%, #B8DDFB 100%);
+    }
+    /* Smooth FAQ accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item[data-open="true"] .accordion-plus {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="bg-white text-charcoal antialiased selection:bg-limeDot/40 selection:text-charcoal">
+
+  <!-- 1. Floating Pill Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 pointer-events-none">
+    <div class="max-w-7xl mx-auto pointer-events-auto bg-white/85 backdrop-blur-xl border border-white/80 shadow-[0_10px_35px_rgba(17,19,21,0.08)] rounded-full px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 shrink-0 pl-1">
+        <div class="w-9 h-9 rounded-xl bg-charcoal text-limeDot flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
+          </svg>
+        </div>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight text-charcoal">SOLVORA<sup class="text-[10px] font-semibold ml-0.5 text-slate-400">®</sup></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#home" class="hover:text-charcoal transition">Home</a>
+        <a href="#about" class="hover:text-charcoal transition">About</a>
+        <a href="#services" class="hover:text-charcoal transition">Services</a>
+        <a href="#team" class="hover:text-charcoal transition">Team</a>
+        <a href="#news" class="hover:text-charcoal transition">News</a>
+        <a href="#contact" class="hover:text-charcoal transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openQuoteModal('Header CTA')" class="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 rounded-full bg-charcoal hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">
+          <span class="w-2 h-2 rounded-full bg-limeDot shrink-0"></span>
+          <span>Get a Free Quote</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full border border-slate-200 bg-white text-charcoal hover:bg-slate-50" aria-label="Toggle menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden pointer-events-auto max-w-6xl mx-auto mt-2 md:hidden border border-slate-200 bg-white/95 backdrop-blur-xl rounded-3xl px-4 py-3 space-y-1 shadow-xl">
+      <a href="#home" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 hover:bg-cream">Home</a>
+      <a href="#about" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 hover:bg-cream">About</a>
+      <a href="#services" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 hover:bg-cream">Services</a>
+      <a href="#team" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 hover:bg-cream">Team</a>
+      <a href="#news" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 hover:bg-cream">News</a>
+      <a href="#contact" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-slate-700 hover:bg-cream">Contact</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- 2. Hero Section -->
+    <section class="sky-hero pt-28 sm:pt-36 pb-16 lg:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/80 backdrop-blur border border-white/90 text-xs font-bold uppercase tracking-[0.14em] text-slate-700 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+          <span>Clean Power. Clear Future.</span>
+        </div>
+
+        <h1 class="text-5xl sm:text-6xl lg:text-[80px] font-semibold tracking-tight text-charcoal leading-[1.0]">
+          Power Your Future<br />
+          With <span class="font-serif-italic text-[1.1em]">Smarter</span> Solar
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-700 max-w-2xl mx-auto leading-relaxed">
+          SOLVORA makes clean energy simpler with tailored solar systems for homes and businesses. Reduce your reliance on the grid, make better use of every ray of sunlight, and invest in energy built for the long term.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button onclick="openQuoteModal('Hero Quote')" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-charcoal hover:bg-slate-800 text-white text-base font-semibold shadow-lg shadow-charcoal/15 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-limeDot"></span>
+            <span>Get a Free Quote</span>
+          </button>
+          <a href="#services" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-white/90 hover:bg-white border border-white text-charcoal text-base font-semibold shadow-sm transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>Explore Our Services</span>
+          </a>
+        </div>
+
+        <p class="text-sm font-medium text-slate-600">
+          Solar solutions designed around your property, goals, and energy use.
+        </p>
+      </div>
+
+      <!-- Hero Media Card with 3 Floating Pills & Bottom Bar -->
+      <div class="max-w-6xl mx-auto mt-12 relative rounded-[2.25rem] overflow-hidden border border-white/70 shadow-[0_28px_80px_rgba(17,19,21,0.16)] bg-slate-900">
+        <img
+          src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80"
+          onerror="this.src='https://placehold.co/1600x800/1e293b/ffffff?text=SOLVORA+Rooftop+Solar'"
+          alt="Rooftop solar panel installation"
+          class="w-full h-[360px] sm:h-[460px] lg:h-[520px] object-cover opacity-95"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-charcoal/15 to-transparent"></div>
+
+        <div class="absolute top-5 left-5 sm:top-8 sm:left-8 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md text-xs font-bold uppercase tracking-[0.12em] text-charcoal shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+          <span>Site-First Solar Planning</span>
+        </div>
+
+        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8 flex flex-col items-center gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full max-w-4xl">
+            <div class="flex items-center gap-3.5 bg-white/90 backdrop-blur-md rounded-2xl p-3.5 pr-5 shadow-md border border-white/80">
+              <div class="w-12 h-12 rounded-xl bg-charcoal text-limeDot flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </div>
+              <div class="text-left min-w-0">
+                <div class="text-sm font-bold text-charcoal truncate">Rooftop Solar</div>
+                <div class="text-xs text-slate-500 truncate">Make the most of your roof</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 bg-white/90 backdrop-blur-md rounded-2xl p-3.5 pr-5 shadow-md border border-white/80">
+              <div class="w-12 h-12 rounded-xl bg-charcoal text-limeDot flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+              </div>
+              <div class="text-left min-w-0">
+                <div class="text-sm font-bold text-charcoal truncate">Battery Storage</div>
+                <div class="text-xs text-slate-500 truncate">Use solar after sundown</div>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-3.5 bg-white/90 backdrop-blur-md rounded-2xl p-3.5 pr-5 shadow-md border border-white/80">
+              <div class="w-12 h-12 rounded-xl bg-charcoal text-limeDot flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div class="text-left min-w-0">
+                <div class="text-sm font-bold text-charcoal truncate">Off-Grid Energy</div>
+                <div class="text-xs text-slate-500 truncate">Power beyond the grid</div>
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="submitHeroBar(event)" class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-full p-2 pl-6 flex items-center justify-between gap-3 shadow-xl border border-white">
+            <input id="heroGoalInput" type="text" placeholder="Tell us about your property and energy goals" class="flex-1 bg-transparent text-sm sm:text-base text-charcoal placeholder:text-slate-400 focus:outline-none min-w-0" />
+            <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-charcoal hover:bg-slate-800 text-white text-sm font-semibold shrink-0 transition">
+              <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+              <span>Get a Free Quote</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Partnerships Strip -->
+    <section class="py-12 bg-white border-b border-slate-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-sm shrink-0">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-500 mb-2">
+            <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+            <span>Accreditations &amp; Brands</span>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Certified installation partners and reliable Tier-1 equipment brands built for long-term performance and safety.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">MCS Certified</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">RECC / HIES</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">★ 4.8 Trustpilot</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">Checkatrade</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-emerald-700">0% VAT Eligible</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">GivEnergy</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">Fox ESS</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">Tesla Powerwall</span>
+          <span class="px-4 py-2.5 rounded-full bg-cream border border-slate-200/80 text-sm font-bold text-charcoal">JA Solar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3b. Interactive Savings Calculator & Before/After Visual -->
+    <section id="calculator" class="py-24 bg-cream/60 border-b border-slate-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+            <span>30-Second Estimator</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-semibold tracking-tight text-charcoal leading-[1.08]">
+            See what your roof could <span class="font-serif-italic">save</span>
+          </h2>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Drag your current monthly electricity bill to estimate yearly savings, Smart Export Guarantee (SEG) income, payback time, and recommended system size.
+          </p>
+          <div class="pt-2 space-y-3 text-sm text-slate-600">
+            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-limeDot/50 flex items-center justify-center text-xs font-bold text-charcoal">✓</span> Scaffolding, bird-proofing &amp; G98/G99 DNO included</div>
+            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-limeDot/50 flex items-center justify-center text-xs font-bold text-charcoal">✓</span> No cold calls, no 3-hour kitchen-table sales pitches</div>
+            <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-limeDot/50 flex items-center justify-center text-xs font-bold text-charcoal">✓</span> 1–2 day install, zero mess left behind</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-[2.25rem] p-8 sm:p-10 border border-slate-200/70 shadow-sm space-y-8">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label for="billSlider" class="text-xs font-bold uppercase tracking-wider text-slate-500">Monthly Electricity Bill</label>
+              <span id="billValue" class="text-3xl font-bold text-charcoal">£200 / mo</span>
+            </div>
+            <input id="billSlider" type="range" min="80" max="500" step="10" value="200" oninput="updateCalculator(this.value)" class="w-full h-2 accent-[#111315] cursor-pointer" />
+            <div class="flex justify-between text-xs text-slate-400 mt-2">
+              <span>£80</span><span>£200</span><span>£350</span><span>£500+</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-cream rounded-2xl p-5">
+              <div class="text-xs font-semibold text-slate-500">Yearly Saving</div>
+              <div id="yearlySaving" class="text-2xl font-bold text-charcoal mt-1.5">£1,560</div>
+            </div>
+            <div class="bg-cream rounded-2xl p-5">
+              <div class="text-xs font-semibold text-slate-500">25-Yr Saving</div>
+              <div id="totalSaving" class="text-2xl font-bold text-charcoal mt-1.5">£39,000</div>
+            </div>
+            <div class="bg-cream rounded-2xl p-5">
+              <div class="text-xs font-semibold text-slate-500">SEG Export</div>
+              <div id="segIncome" class="text-2xl font-bold text-emerald-700 mt-1.5">£280/yr</div>
+            </div>
+            <div class="bg-cream rounded-2xl p-5">
+              <div class="text-xs font-semibold text-slate-500">Est. Payback</div>
+              <div id="paybackYears" class="text-2xl font-bold text-charcoal mt-1.5">5.8 yrs</div>
+            </div>
+          </div>
+
+          <!-- Before vs After Annual Bill Visual -->
+          <div class="space-y-3 pt-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Annual Bill Comparison</div>
+            <div class="space-y-3">
+              <div class="flex items-center gap-4 text-sm">
+                <span class="w-28 text-slate-500 shrink-0">Without Solar</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-4 overflow-hidden">
+                  <div class="h-full bg-slate-400 rounded-full w-full"></div>
+                </div>
+                <span id="billWithout" class="w-20 text-right font-bold text-charcoal">£2,400</span>
+              </div>
+              <div class="flex items-center gap-4 text-sm">
+                <span class="w-28 text-slate-500 shrink-0">With Solar</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-4 overflow-hidden">
+                  <div id="billWithBar" class="h-full bg-limeDot rounded-full transition-all duration-300" style="width: 35%"></div>
+                </div>
+                <span id="billWith" class="w-20 text-right font-bold text-emerald-700">£840</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
+            <div class="text-sm text-slate-600">Suggested: <strong id="suggestedSystem" class="text-charcoal">4.5 kW + 5 kWh Battery</strong></div>
+            <button onclick="openQuoteModal('Calculator Estimate')" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-charcoal hover:bg-slate-800 text-white text-sm font-semibold transition">
+              <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+              <span>Get Exact Quote</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why Solvora (4 Numbered Pillars) -->
+    <section class="py-24 bg-white border-b border-slate-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-14">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-500 mb-3">
+            <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+            <span>Why Solvora</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-charcoal leading-[1.08]">
+            Clean energy should feel like a <span class="font-serif-italic">confident choice</span>—not a complicated one.
+          </h2>
+          <p class="text-base text-slate-500 mt-4">From the first consultation to ongoing care, we help you make the switch with clarity.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-cream rounded-3xl p-8 border border-slate-200/60 flex flex-col justify-between gap-10">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-charcoal">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span class="text-xs font-bold text-slate-400">01</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-charcoal">Built for the long term</h3>
+              <p class="text-sm text-slate-500 mt-2 leading-relaxed">Quality components and careful installation help support dependable system performance.</p>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-8 border border-slate-200/60 flex flex-col justify-between gap-10">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-charcoal">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="text-xs font-bold text-slate-400">02</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-charcoal">Support that stays with you</h3>
+              <p class="text-sm text-slate-500 mt-2 leading-relaxed">Get practical guidance, maintenance options, and help when you need it.</p>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-8 border border-slate-200/60 flex flex-col justify-between gap-10">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-charcoal">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg>
+              </span>
+              <span class="text-xs font-bold text-slate-400">03</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-charcoal">A lighter footprint</h3>
+              <p class="text-sm text-slate-500 mt-2 leading-relaxed">Use renewable energy to reduce your dependence on conventional power sources.</p>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-8 border border-slate-200/60 flex flex-col justify-between gap-10">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-charcoal">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+              </span>
+              <span class="text-xs font-bold text-slate-400">04</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-charcoal">Designed around you</h3>
+              <p class="text-sm text-slate-500 mt-2 leading-relaxed">Every recommendation starts with your property, usage, and priorities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3c. 3-Click Roof Suitability Quiz -->
+    <section class="py-16 bg-white border-b border-slate-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto bg-cream rounded-[2.25rem] p-8 sm:p-10 border border-slate-200/70">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-500 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+              <span>Quick Check</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-semibold text-charcoal">3-Click Roof Suitability Quiz</h3>
+          </div>
+          <span id="quizStepLabel" class="text-sm font-semibold text-slate-500">Step 1 of 3</span>
+        </div>
+
+        <div id="quizBody" class="space-y-5">
+          <p id="quizQuestion" class="text-base font-medium text-charcoal">1. What type of roof do you have?</p>
+          <div id="quizOptions" class="grid sm:grid-cols-3 gap-4">
+            <button onclick="selectQuizOption('Pitched Tile')" class="px-5 py-4 rounded-2xl bg-white hover:bg-charcoal hover:text-white border border-slate-200 text-sm font-semibold text-charcoal transition">Pitched Tile</button>
+            <button onclick="selectQuizOption('Slate / Flat Roof')" class="px-5 py-4 rounded-2xl bg-white hover:bg-charcoal hover:text-white border border-slate-200 text-sm font-semibold text-charcoal transition">Slate / Flat Roof</button>
+            <button onclick="selectQuizOption('Commercial / Metal')" class="px-5 py-4 rounded-2xl bg-white hover:bg-charcoal hover:text-white border border-slate-200 text-sm font-semibold text-charcoal transition">Commercial / Metal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Our Services (6-Card Grid) -->
+    <section id="services" class="py-24 bg-white border-t border-slate-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-500 mb-3">
+            <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+            <span>Our Services</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-charcoal leading-[1.08]">
+            Solar Solutions That<br /><span class="font-serif-italic">Fit</span> the Way You Live
+          </h2>
+          <p class="text-base text-slate-500 mt-4">Every property uses energy differently. We plan and support systems around your needs, available space, and future goals.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <article class="bg-cream rounded-3xl p-5 border border-slate-200/60 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative rounded-2xl overflow-hidden h-56 bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x500/e2e8f0/111315?text=Rooftop+Solar'" alt="Rooftop Solar Installation" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 w-10 h-10 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                </span>
+              </div>
+              <div class="px-2 pt-5">
+                <h3 class="text-xl font-bold text-charcoal">Rooftop Solar Installation</h3>
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">Make productive use of your roof with a solar system planned for your property.</p>
+              </div>
+            </div>
+            <div class="px-2 pt-6 pb-1 flex items-center justify-between text-sm font-semibold">
+              <button onclick="openQuoteModal('Rooftop Solar Installation')" class="text-charcoal hover:underline">→ Learn More</button>
+              <span class="text-slate-400">01</span>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-3xl p-5 border border-slate-200/60 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative rounded-2xl overflow-hidden h-56 bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x500/e2e8f0/111315?text=System+Maintenance'" alt="Solar System Maintenance" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 w-10 h-10 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+              </div>
+              <div class="px-2 pt-5">
+                <h3 class="text-xl font-bold text-charcoal">Solar System Maintenance</h3>
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">Keep your system inspected, safe, and working as intended.</p>
+              </div>
+            </div>
+            <div class="px-2 pt-6 pb-1 flex items-center justify-between text-sm font-semibold">
+              <button onclick="openQuoteModal('Solar System Maintenance')" class="text-charcoal hover:underline">→ Learn More</button>
+              <span class="text-slate-400">02</span>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-3xl p-5 border border-slate-200/60 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative rounded-2xl overflow-hidden h-56 bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x500/e2e8f0/111315?text=Off-Grid+Solar'" alt="Off-Grid Solar Solutions" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 w-10 h-10 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+              </div>
+              <div class="px-2 pt-5">
+                <h3 class="text-xl font-bold text-charcoal">Off-Grid Solar Solutions</h3>
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">Build greater energy independence for properties beyond reliable grid access.</p>
+              </div>
+            </div>
+            <div class="px-2 pt-6 pb-1 flex items-center justify-between text-sm font-semibold">
+              <button onclick="openQuoteModal('Off-Grid Solar Solutions')" class="text-charcoal hover:underline">→ Learn More</button>
+              <span class="text-slate-400">03</span>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-3xl p-5 border border-slate-200/60 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative rounded-2xl overflow-hidden h-56 bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x500/e2e8f0/111315?text=Panel+Cleaning'" alt="Solar Panel Cleaning" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 w-10 h-10 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </span>
+              </div>
+              <div class="px-2 pt-5">
+                <h3 class="text-xl font-bold text-charcoal">Solar Panel Cleaning</h3>
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">Help panels capture sunlight efficiently with careful, professional cleaning.</p>
+              </div>
+            </div>
+            <div class="px-2 pt-6 pb-1 flex items-center justify-between text-sm font-semibold">
+              <button onclick="openQuoteModal('Solar Panel Cleaning')" class="text-charcoal hover:underline">→ Learn More</button>
+              <span class="text-slate-400">04</span>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-3xl p-5 border border-slate-200/60 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative rounded-2xl overflow-hidden h-56 bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x500/e2e8f0/111315?text=Inverter+Support'" alt="Inverter Repair & Support" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 w-10 h-10 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+                </span>
+              </div>
+              <div class="px-2 pt-5">
+                <h3 class="text-xl font-bold text-charcoal">Inverter Repair &amp; Support</h3>
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">Diagnose inverter issues and restore system operation.</p>
+              </div>
+            </div>
+            <div class="px-2 pt-6 pb-1 flex items-center justify-between text-sm font-semibold">
+              <button onclick="openQuoteModal('Inverter Repair & Support')" class="text-charcoal hover:underline">→ Learn More</button>
+              <span class="text-slate-400">05</span>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-3xl p-5 border border-slate-200/60 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="relative rounded-2xl overflow-hidden h-56 bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x500/e2e8f0/111315?text=Battery+Storage'" alt="Battery Storage Solutions" class="w-full h-full object-cover" />
+                <span class="absolute top-3.5 left-3.5 w-10 h-10 rounded-full bg-white/95 flex items-center justify-center text-charcoal shadow">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+                </span>
+              </div>
+              <div class="px-2 pt-5">
+                <h3 class="text-xl font-bold text-charcoal">Battery Storage Solutions</h3>
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">Store available solar power for use when generation is low.</p>
+              </div>
+            </div>
+            <div class="px-2 pt-6 pb-1 flex items-center justify-between text-sm font-semibold">
+              <button onclick="openQuoteModal('Battery Storage Solutions')" class="text-charcoal hover:underline">→ Learn More</button>
+              <span class="text-slate-400">06</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. About the Company -->
+    <section id="about" class="py-24 bg-cream px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 relative rounded-[2.25rem] overflow-hidden shadow-lg bg-slate-200">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x900/e2e8f0/111315?text=SOLVORA+Solar'" alt="Solar powered property" class="w-full h-[440px] sm:h-[520px] object-cover" />
+          <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md rounded-2xl p-4 flex items-center gap-3.5 shadow">
+            <div class="w-10 h-10 rounded-xl bg-charcoal text-limeDot flex items-center justify-center shrink-0 text-base font-bold">✓</div>
+            <div class="text-sm font-semibold text-charcoal">Planning, installation, and aftercare — under one roof.</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+            <span>About the Company</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-charcoal leading-[1.08]">
+            Renewable Energy,<br />Made <span class="font-serif-italic">More Accessible</span>
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            At SOLVORA, we believe the transition to cleaner energy should be practical, transparent, and built around real needs. Our team brings planning, installation, and ongoing support together to help homes and businesses make confident energy decisions.
+          </p>
+          <ul class="space-y-3 text-base font-medium text-charcoal pt-1">
+            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-limeDot/40 flex items-center justify-center text-xs">✓</span> Practical, transparent recommendations</li>
+            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-limeDot/40 flex items-center justify-center text-xs">✓</span> Planning, installation, and support in one team</li>
+            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-limeDot/40 flex items-center justify-center text-xs">✓</span> Built around your property and real energy needs</li>
+          </ul>
+          <div class="pt-2">
+            <button onclick="openQuoteModal('Discover Our Story')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-sm font-semibold text-charcoal shadow-sm transition">
+              <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+              <span>Discover Our Story</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Built on Thoughtful Work (Full-Bleed 3-Step Card) -->
+    <section class="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-900">
+      <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1800&q=80" onerror="this.src='https://placehold.co/1800x700/1e293b/ffffff?text=Solar+Field'" alt="Solar array landscape" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+      <div class="relative max-w-5xl mx-auto bg-white rounded-[2rem] p-7 sm:p-12 shadow-2xl">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <div class="w-10 h-10 rounded-xl bg-charcoal text-limeDot flex items-center justify-center mx-auto mb-4 font-bold">✦</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-2">Built on Thoughtful Work</div>
+          <p class="text-lg sm:text-2xl font-semibold text-charcoal leading-snug">
+            From the first site assessment to the final system check, our process focuses on clear communication, considered recommendations, and careful delivery.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-cream rounded-2xl p-5 border border-slate-200/60">
+            <div class="text-[11px] font-bold text-slate-400 mb-4">01</div>
+            <h3 class="text-sm font-bold text-charcoal">Personalized planning</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Recommendations start with your property, usage, and goals.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-5 border border-slate-200/60">
+            <div class="text-[11px] font-bold text-slate-400 mb-4">02</div>
+            <h3 class="text-sm font-bold text-charcoal">Quality-focused installation</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Careful workmanship and safe, considered installation practices.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-5 border border-slate-200/60">
+            <div class="text-[11px] font-bold text-slate-400 mb-4">03</div>
+            <h3 class="text-sm font-bold text-charcoal">Responsive aftercare</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Practical guidance and support once your system is running.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Featured Services -->
+    <section class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+            <span>More Ways to Move Forward</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-charcoal">
+            <span class="font-serif-italic">SOLVORA®</span> Featured Services
+          </h2>
+          <p class="text-sm text-slate-500 mt-3">Explore practical solar services for new installations, existing systems, and properties looking for more control over their energy.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="relative rounded-3xl overflow-hidden h-[340px] bg-slate-900 group">
+            <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x700/1e293b/ffffff?text=Rooftop+Solar'" alt="Rooftop Solar" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+              <h3 class="text-lg font-bold">Rooftop Solar Installation</h3>
+              <p class="text-xs text-slate-300 mt-1">A tailored system designed to make the most of your available roof space.</p>
+              <button onclick="openQuoteModal('Featured: Rooftop Solar')" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-charcoal text-xs font-semibold hover:bg-limeDot transition">→ Learn More</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-3xl overflow-hidden h-[340px] bg-slate-900 group">
+            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x700/1e293b/ffffff?text=Off-Grid+Energy'" alt="Off-Grid Energy" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+              <h3 class="text-lg font-bold">Off-Grid Energy</h3>
+              <p class="text-xs text-slate-300 mt-1">Solar and storage options for greater independence from the utility grid.</p>
+              <button onclick="openQuoteModal('Featured: Off-Grid Energy')" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-charcoal text-xs font-semibold hover:bg-limeDot transition">→ Learn More</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-3xl overflow-hidden h-[340px] bg-slate-900 group">
+            <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://placehold.co/900x700/1e293b/ffffff?text=Inverter+Diagnostics'" alt="Inverter Diagnostics" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+              <h3 class="text-lg font-bold">Inverter Diagnostics</h3>
+              <p class="text-xs text-slate-300 mt-1">Troubleshooting and repair support to help your system run reliably.</p>
+              <button onclick="openQuoteModal('Featured: Inverter Diagnostics')" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-charcoal text-xs font-semibold hover:bg-limeDot transition">→ Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Meet the Team -->
+    <section id="team" class="py-20 bg-cream border-y border-slate-200/60 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+              <span>Meet the People Behind Solvora</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal">
+              Good energy projects begin with <span class="font-serif-italic">good people.</span>
+            </h2>
+          </div>
+          <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-semibold text-charcoal hover:bg-slate-50 transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+            <span>Meet the Team</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-3xl p-3 border border-slate-200/60">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x480/e2e8f0/111315?text=Jordan+Reed'" alt="Jordan Reed" class="w-full h-56 object-cover rounded-2xl mb-3" />
+            <div class="px-1 pb-1">
+              <div class="text-sm font-bold text-charcoal">Jordan Reed</div>
+              <div class="text-[11px] text-slate-500 uppercase tracking-wider mt-0.5">Managing Director</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-3 border border-slate-200/60">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x480/e2e8f0/111315?text=Taylor+Morgan'" alt="Taylor Morgan" class="w-full h-56 object-cover rounded-2xl mb-3" />
+            <div class="px-1 pb-1">
+              <div class="text-sm font-bold text-charcoal">Taylor Morgan</div>
+              <div class="text-[11px] text-slate-500 uppercase tracking-wider mt-0.5">Solar Design Lead</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-3 border border-slate-200/60">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x480/e2e8f0/111315?text=Casey+Bennett'" alt="Casey Bennett" class="w-full h-56 object-cover rounded-2xl mb-3" />
+            <div class="px-1 pb-1">
+              <div class="text-sm font-bold text-charcoal">Casey Bennett</div>
+              <div class="text-[11px] text-slate-500 uppercase tracking-wider mt-0.5">Installation Manager</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-3 border border-slate-200/60">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x480/e2e8f0/111315?text=Riley+Parker'" alt="Riley Parker" class="w-full h-56 object-cover rounded-2xl mb-3" />
+            <div class="px-1 pb-1">
+              <div class="text-sm font-bold text-charcoal">Riley Parker</div>
+              <div class="text-[11px] text-slate-500 uppercase tracking-wider mt-0.5">Customer Support Lead</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9b. Recent UK Install Case Studies -->
+    <section class="py-16 bg-white border-b border-slate-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+              <span>Recent Installs</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal">
+              Real roofs, real <span class="font-serif-italic">numbers</span>
+            </h2>
+          </div>
+          <span class="text-xs font-medium text-slate-500">Covering London, Reading, Bristol &amp; the South East</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-cream rounded-3xl p-6 border border-slate-200/60 flex flex-col sm:flex-row gap-5">
+            <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x300/e2e8f0/111315?text=Reading+Install'" alt="Reading UK solar install" class="w-full sm:w-44 h-40 object-cover rounded-2xl shrink-0" />
+            <div class="space-y-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Reading, Berkshire • 1.5-Day Install</div>
+              <h3 class="text-base font-bold text-charcoal">5.2 kW System + 9.5 kWh Battery</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Annual electricity bill dropped from <strong>£2,640</strong> to <strong>£680</strong> with bird-proofing &amp; G99 DNO approval handled end-to-end.</p>
+              <div class="pt-1 text-xs font-semibold text-emerald-700">Est. saving: £1,960 / yr</div>
+            </div>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-6 border border-slate-200/60 flex flex-col sm:flex-row gap-5">
+            <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x300/e2e8f0/111315?text=Bristol+Install'" alt="Bristol UK solar install" class="w-full sm:w-44 h-40 object-cover rounded-2xl shrink-0" />
+            <div class="space-y-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bristol • 1-Day Install</div>
+              <h3 class="text-base font-bold text-charcoal">4.0 kW System + 5.2 kWh Battery</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Annual electricity bill dropped from <strong>£1,920</strong> to <strong>£610</strong>, plus SEG export payments credited quarterly.</p>
+              <div class="pt-1 text-xs font-semibold text-emerald-700">Est. saving: £1,310 / yr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Flexible Options (3-Tier Pricing) -->
+    <section class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+            <span>Flexible Options</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-charcoal">
+            A Solar Plan <span class="font-serif-italic">Built Around</span> Your Property
+          </h2>
+          <p class="text-sm text-slate-500 mt-3">Every project is different, so we begin with your energy needs and site conditions before recommending a solution.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+          <div class="bg-cream rounded-3xl p-7 border border-slate-200/70 flex flex-col justify-between">
+            <div>
+              <div class="text-lg font-bold text-charcoal">Essential</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Smaller Homes</div>
+              <div class="text-3xl font-semibold text-charcoal mt-5">From £79 <span class="text-sm font-normal text-slate-500">/ mo</span></div>
+              <p class="text-xs text-slate-500 mt-2">A practical starting point for smaller residential systems. Or custom quote.</p>
+              <ul class="mt-6 space-y-2.5 text-xs text-slate-600">
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/40 text-charcoal flex items-center justify-center text-[10px]">✓</span> Initial consultation</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/40 text-charcoal flex items-center justify-center text-[10px]">✓</span> System recommendation</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/40 text-charcoal flex items-center justify-center text-[10px]">✓</span> Installation plan</li>
+              </ul>
+            </div>
+            <button onclick="openQuoteModal('Essential Plan')" class="mt-8 w-full py-3 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-charcoal text-xs font-semibold transition">Request Custom Pricing</button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border-2 border-charcoal shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="text-lg font-bold text-charcoal">Plus</div>
+                <span class="px-2.5 py-1 rounded-full bg-cream border border-slate-200 text-[10px] font-bold uppercase tracking-wider text-charcoal">• Most Chosen</span>
+              </div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Households</div>
+              <div class="text-3xl font-semibold text-charcoal mt-5">From £119 <span class="text-sm font-normal text-slate-500">/ mo</span></div>
+              <p class="text-xs text-slate-500 mt-2">A balanced solution for households seeking solar with monitoring and battery storage.</p>
+              <ul class="mt-6 space-y-2.5 text-xs text-slate-600">
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/50 text-charcoal flex items-center justify-center text-[10px]">✓</span> Everything in Essential</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/50 text-charcoal flex items-center justify-center text-[10px]">✓</span> Optional system monitoring</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/50 text-charcoal flex items-center justify-center text-[10px]">✓</span> Battery storage planning</li>
+              </ul>
+            </div>
+            <button onclick="openQuoteModal('Plus Plan')" class="mt-8 w-full py-3 rounded-full bg-charcoal hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition">
+              <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+              <span>Request Custom Pricing</span>
+            </button>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-7 border border-slate-200/70 flex flex-col justify-between">
+            <div>
+              <div class="text-lg font-bold text-charcoal">Complete</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Larger Properties</div>
+              <div class="text-3xl font-semibold text-charcoal mt-5">From £169 <span class="text-sm font-normal text-slate-500">/ mo</span></div>
+              <p class="text-xs text-slate-500 mt-2">A more comprehensive option for larger properties or expanded energy needs.</p>
+              <ul class="mt-6 space-y-2.5 text-xs text-slate-600">
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/40 text-charcoal flex items-center justify-center text-[10px]">✓</span> Everything in Plus</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/40 text-charcoal flex items-center justify-center text-[10px]">✓</span> Expanded system design</li>
+                <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-limeDot/40 text-charcoal flex items-center justify-center text-[10px]">✓</span> Project coordination</li>
+              </ul>
+            </div>
+            <button onclick="openQuoteModal('Complete Plan')" class="mt-8 w-full py-3 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-charcoal text-xs font-semibold transition">Request Custom Pricing</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. From the SOLVORA Journal -->
+    <section id="news" class="py-20 bg-cream border-y border-slate-200/60 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+              <span>From the Solvora Journal</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal">
+              Ideas and guidance for a <span class="font-serif-italic">smarter</span> energy future
+            </h2>
+          </div>
+          <button onclick="openQuoteModal('Journal Inquiry')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-semibold text-charcoal hover:bg-slate-50 transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+            <span>Read More Insights</span>
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-3xl p-4 border border-slate-200/60 flex flex-col justify-between">
+            <div>
+              <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x450/e2e8f0/111315?text=Solar+Guides'" alt="Planning rooftop solar" class="w-full h-44 object-cover rounded-2xl mb-4" />
+              <div class="px-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Solar Guides • 5 min read</div>
+                <h3 class="text-base font-bold text-charcoal mt-1">A Homeowner's Guide to Planning a Rooftop Solar System</h3>
+              </div>
+            </div>
+            <button onclick="openQuoteModal('Article: Planning Rooftop Solar')" class="px-2 pt-4 pb-1 text-left text-xs font-semibold text-charcoal hover:underline">→ Read Article</button>
+          </article>
+
+          <article class="bg-white rounded-3xl p-4 border border-slate-200/60 flex flex-col justify-between">
+            <div>
+              <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x450/e2e8f0/111315?text=Solar+Technology'" alt="Battery storage" class="w-full h-44 object-cover rounded-2xl mb-4" />
+              <div class="px-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Solar Technology • 4 min read</div>
+                <h3 class="text-base font-bold text-charcoal mt-1">Solar Battery Storage: What Should You Know?</h3>
+              </div>
+            </div>
+            <button onclick="openQuoteModal('Article: Battery Storage')" class="px-2 pt-4 pb-1 text-left text-xs font-semibold text-charcoal hover:underline">→ Read Article</button>
+          </article>
+
+          <article class="bg-white rounded-3xl p-4 border border-slate-200/60 flex flex-col justify-between">
+            <div>
+              <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x450/e2e8f0/111315?text=Maintenance'" alt="Panel maintenance" class="w-full h-44 object-cover rounded-2xl mb-4" />
+              <div class="px-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Maintenance • 3 min read</div>
+                <h3 class="text-base font-bold text-charcoal mt-1">Simple Ways to Care for Your Solar Panels</h3>
+              </div>
+            </div>
+            <button onclick="openQuoteModal('Article: Panel Care')" class="px-2 pt-4 pb-1 text-left text-xs font-semibold text-charcoal hover:underline">→ Read Article</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Split FAQ Accordion -->
+    <section id="faq" class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+            <span>Your Solar Questions, Answered</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal leading-[1.1]">
+            Frequently Asked <span class="font-serif-italic">Questions</span>
+          </h2>
+          <p class="text-xs text-slate-500 leading-relaxed">Can't find what you're looking for? Our team is happy to talk through your property and goals.</p>
+          <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream hover:bg-slate-200/70 border border-slate-200 text-xs font-semibold text-charcoal transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+            <span>Contact Our Team</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 space-y-3">
+          <div class="accordion-item bg-cream border border-slate-200/60 rounded-2xl overflow-hidden" data-open="true">
+            <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-charcoal text-sm sm:text-[15px]">
+              <span>How long does solar installation take?</span>
+              <span class="accordion-plus w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-charcoal transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                The timeline depends on system size, site conditions, approvals, and equipment availability. After reviewing your project, we'll provide a clear schedule.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-cream border border-slate-200/60 rounded-2xl overflow-hidden" data-open="false">
+            <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-charcoal text-sm sm:text-[15px]">
+              <span>Do solar panels work on cloudy days?</span>
+              <span class="accordion-plus w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-charcoal transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Yes. Panels can still generate electricity in cloudy conditions, though output is generally lower than on bright, sunny days.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-cream border border-slate-200/60 rounded-2xl overflow-hidden" data-open="false">
+            <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-charcoal text-sm sm:text-[15px]">
+              <span>Will solar work for my property?</span>
+              <span class="accordion-plus w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-charcoal transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                A site assessment helps determine roof suitability, shading, energy usage, and whether rooftop, ground-mounted, or another solution is the right fit.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-cream border border-slate-200/60 rounded-2xl overflow-hidden" data-open="false">
+            <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-charcoal text-sm sm:text-[15px]">
+              <span>What maintenance does a solar system need?</span>
+              <span class="accordion-plus w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-charcoal transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Maintenance may include periodic visual checks, monitoring system performance, cleaning when appropriate, and professional inspections when needed.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-cream border border-slate-200/60 rounded-2xl overflow-hidden" data-open="false">
+            <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-charcoal text-sm sm:text-[15px]">
+              <span>Can I add battery storage?</span>
+              <span class="accordion-plus w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-charcoal transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Battery compatibility depends on your system design and equipment. We can review your goals and explain suitable storage options.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-cream border border-slate-200/60 rounded-2xl overflow-hidden" data-open="false">
+            <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-charcoal text-sm sm:text-[15px]">
+              <span>How do I get a quote?</span>
+              <span class="accordion-plus w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-charcoal transition-transform shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Send us your contact details and a few notes about your property and energy goals. Our team will follow up to discuss the next step.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Final Sky-Blue CTA -->
+    <section id="contact" class="sky-cta py-28 px-4 sm:px-6 lg:px-8 text-center">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/80 backdrop-blur border border-white text-xs font-bold uppercase tracking-[0.14em] text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-limeDot"></span>
+          <span>Ready to Make the Switch?</span>
+        </div>
+        <h2 class="text-5xl sm:text-6xl font-semibold tracking-tight text-charcoal leading-[1.06]">
+          Let's Find the Right<br />Solar Solution <span class="font-serif-italic">for You</span>
+        </h2>
+        <p class="text-base sm:text-lg text-slate-700 max-w-xl mx-auto">
+          Tell us a little about your property and what you want to achieve. We'll help you explore the options and plan a sensible next step.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <button onclick="openQuoteModal('Final CTA')" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-charcoal hover:bg-slate-800 text-white text-base font-semibold shadow-lg transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-limeDot"></span>
+            <span>Get a Free Quote</span>
+          </button>
+          <a href="https://wa.me/447700900123?text=Hi%2C%20I%27d%20like%20a%20free%20solar%20quote." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/90 hover:bg-white text-charcoal text-base font-semibold shadow-sm transition">
+            <span>WhatsApp Us</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. Footer with Giant Watermark -->
+  <footer class="bg-cream border-t border-slate-200/70 pt-16 pb-20 sm:pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200/70">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-charcoal text-limeDot flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/>
+              </svg>
+            </div>
+            <span class="text-base font-extrabold tracking-tight text-charcoal">SOLVORA<sup class="text-[9px] text-slate-400 ml-0.5">®</sup></span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed max-w-xs">
+            Smarter solar solutions for homes and businesses. Helping you move toward dependable renewable energy with thoughtful planning and ongoing support.
+          </p>
+          <button onclick="openQuoteModal('Footer CTA')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal hover:bg-slate-800 text-white text-xs font-semibold transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeDot"></span>
+            <span>Get a Free Quote</span>
+          </button>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5 text-xs">
+          <div class="font-bold text-charcoal uppercase tracking-wider text-[10px] mb-3">Quick Links</div>
+          <a href="#home" class="block text-slate-500 hover:text-charcoal">Home</a>
+          <a href="#about" class="block text-slate-500 hover:text-charcoal">About Us</a>
+          <a href="#team" class="block text-slate-500 hover:text-charcoal">Team</a>
+          <a href="#news" class="block text-slate-500 hover:text-charcoal">News</a>
+          <a href="#services" class="block text-slate-500 hover:text-charcoal">Services</a>
+          <a href="#contact" class="block text-slate-500 hover:text-charcoal">Contact</a>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-xs">
+          <div class="font-bold text-charcoal uppercase tracking-wider text-[10px] mb-3">Services</div>
+          <a href="#services" class="block text-slate-500 hover:text-charcoal">Rooftop Solar</a>
+          <a href="#services" class="block text-slate-500 hover:text-charcoal">Maintenance</a>
+          <a href="#services" class="block text-slate-500 hover:text-charcoal">Off-Grid Systems</a>
+          <a href="#services" class="block text-slate-500 hover:text-charcoal">Panel Cleaning</a>
+          <a href="#services" class="block text-slate-500 hover:text-charcoal">Inverter Support</a>
+          <a href="#services" class="block text-slate-500 hover:text-charcoal">Battery Storage</a>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-xs">
+          <div class="font-bold text-charcoal uppercase tracking-wider text-[10px] mb-3">Contact</div>
+          <a href="mailto:hello@solvora.example" class="block text-slate-600 hover:text-charcoal font-medium">hello@solvora.example</a>
+          <div class="text-slate-600 font-semibold">0800 999 0142</div>
+          <div class="text-slate-500">London • Reading • Bristol &amp; South East</div>
+          <div class="text-slate-500">Mon–Fri, 9:00 AM–6:00 PM</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 text-[11px] text-slate-400">
+        <div>© 2026 SOLVORA Ltd • Reg No. 12345678 • MCS No. NAP-00000 • IBG Covered</div>
+        <div class="flex items-center gap-4">
+          <a href="#privacy" class="hover:text-charcoal">Privacy Policy</a>
+          <a href="#terms" class="hover:text-charcoal">Terms</a>
+          <a href="#cookies" class="hover:text-charcoal">Cookies</a>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center select-none pointer-events-none overflow-hidden">
+        <span class="text-[14vw] lg:text-[138px] font-extrabold tracking-tight leading-none text-charcoal/[0.06] whitespace-nowrap">SOLVORA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile CTA Bar -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 flex items-center gap-2.5">
+    <a href="tel:08009990142" class="flex-1 py-2.5 rounded-full border border-slate-200 bg-cream text-center text-xs font-semibold text-charcoal">Call Us</a>
+    <button onclick="openQuoteModal('Mobile Sticky CTA')" class="flex-1 py-2.5 rounded-full bg-charcoal text-white text-xs font-semibold">Get Free Quote</button>
+  </div>
+
+  <!-- Quote Modal -->
+  <div id="quoteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Free Solar Quote</div>
+          <h3 class="text-xl font-bold text-charcoal mt-0.5">Tell us about your project</h3>
+          <p id="quoteContext" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <button onclick="closeQuoteModal()" class="w-8 h-8 rounded-full bg-cream hover:bg-slate-200 flex items-center justify-center text-charcoal font-bold">✕</button>
+      </div>
+      <form id="quoteForm" onsubmit="submitQuoteForm(event)" class="space-y-3">
+        <input name="name" required placeholder="Full name" class="w-full px-4 py-3 rounded-2xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-charcoal" />
+        <input name="email" type="email" required placeholder="Email address" class="w-full px-4 py-3 rounded-2xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-charcoal" />
+        <textarea name="notes" rows="3" placeholder="Property details & energy goals" class="w-full px-4 py-3 rounded-2xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-charcoal resize-none"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-slate-800 text-white text-sm font-semibold transition">Send Request</button>
+      </form>
+      <div id="quoteSuccess" class="hidden text-center py-6 space-y-2">
+        <div class="w-12 h-12 rounded-full bg-limeDot/40 text-charcoal flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+        <div class="text-base font-bold text-charcoal">Request received</div>
+        <p class="text-xs text-slate-500">Thanks! Our team will follow up to discuss your solar project.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      if (!menu) return;
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      if (!item) return;
+      const isOpen = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.accordion-item').forEach((el) => el.setAttribute('data-open', 'false'));
+      if (!isOpen) item.setAttribute('data-open', 'true');
+    }
+
+    function openQuoteModal(context) {
+      const modal = document.getElementById('quoteModal');
+      const ctx = document.getElementById('quoteContext');
+      const form = document.getElementById('quoteForm');
+      const success = document.getElementById('quoteSuccess');
+      if (ctx) ctx.textContent = context || '';
+      if (form) { form.classList.remove('hidden'); form.reset(); }
+      if (success) success.classList.add('hidden');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quoteModal')?.classList.add('hidden');
+    }
+
+    function submitHeroBar(e) {
+      e.preventDefault();
+      const val = (document.getElementById('heroGoalInput')?.value || '').trim();
+      openQuoteModal(val ? `Goal: ${val}` : 'Hero Quick Quote');
+      const notes = document.querySelector('#quoteForm textarea[name="notes"]');
+      if (notes && val) notes.value = val;
+    }
+
+    function submitQuoteForm(e) {
+      e.preventDefault();
+      document.getElementById('quoteForm')?.classList.add('hidden');
+      document.getElementById('quoteSuccess')?.classList.remove('hidden');
+    }
+
+    function updateCalculator(monthlyBill) {
+      const bill = Number(monthlyBill) || 200;
+      const annual = bill * 12;
+      const yearlySave = Math.round(annual * 0.65);
+      const total25 = yearlySave * 25;
+      const seg = Math.round(bill * 1.4);
+      const newBill = Math.max(0, annual - yearlySave);
+      const barPct = Math.round((newBill / annual) * 100);
+      const kW = (bill / 44).toFixed(1);
+      const battery = bill >= 220 ? '9.5 kWh' : '5 kWh';
+      const payback = (Math.max(4.5, 7.2 - bill / 180)).toFixed(1);
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText('billValue', `£${bill} / mo`);
+      setText('yearlySaving', `£${yearlySave.toLocaleString()}`);
+      setText('totalSaving', `£${total25.toLocaleString()}`);
+      setText('segIncome', `£${seg}/yr`);
+      setText('paybackYears', `${payback} yrs`);
+      setText('billWithout', `£${annual.toLocaleString()}`);
+      setText('billWith', `£${newBill.toLocaleString()}`);
+      setText('suggestedSystem', `${kW} kW + ${battery} Battery`);
+      const bar = document.getElementById('billWithBar');
+      if (bar) bar.style.width = `${barPct}%`;
+    }
+
+    const quizSteps = [
+      { q: '1. What type of roof do you have?', opts: ['Pitched Tile', 'Slate / Flat Roof', 'Commercial / Metal'] },
+      { q: '2. Which way does your main roof face?', opts: ['South', 'East / West', 'Not Sure'] },
+      { q: '3. Rough monthly electricity bill?', opts: ['Under £150', '£150 – £250', '£250+'] },
+    ];
+    let quizStep = 0;
+    const quizAnswers = [];
+
+    function selectQuizOption(ans) {
+      quizAnswers.push(ans);
+      quizStep++;
+      const stepLabel = document.getElementById('quizStepLabel');
+      const body = document.getElementById('quizBody');
+      if (quizStep < quizSteps.length) {
+        if (stepLabel) stepLabel.textContent = `Step ${quizStep + 1} of 3`;
+        const cur = quizSteps[quizStep];
+        body.innerHTML = `
+          <p id="quizQuestion" class="text-sm font-medium text-charcoal">${cur.q}</p>
+          <div id="quizOptions" class="grid sm:grid-cols-3 gap-3">
+            ${cur.opts.map(o => `<button onclick="selectQuizOption('${o}')" class="px-4 py-3 rounded-2xl bg-white hover:bg-charcoal hover:text-white border border-slate-200 text-xs font-semibold text-charcoal transition">${o}</button>`).join('')}
+          </div>`;
+      } else {
+        if (stepLabel) stepLabel.textContent = 'Done';
+        const summary = quizAnswers.join(' • ');
+        body.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 border border-slate-200">
+            <div>
+              <div class="text-sm font-bold text-charcoal">Great news — your roof looks like a strong match!</div>
+              <div class="text-xs text-slate-500 mt-1">${summary}</div>
+            </div>
+            <button onclick="openQuoteModal('Quiz: ${summary}')" class="px-5 py-2.5 rounded-full bg-charcoal hover:bg-slate-800 text-white text-xs font-semibold shrink-0 transition">Get My Tailored Quote</button>
+          </div>`;
+      }
+    }
+
+    document.getElementById('quoteModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'quoteModal') closeQuoteModal();
+    });
+  </script>
+</body>
+</html>
